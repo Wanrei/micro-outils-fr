@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculateur Seuils TVA &amp; Plafond Micro-Entrepreneur 2026 (Prorata Temporis)</title>
+  <meta name="description" content="Vérifiez en temps réel votre marge avant franchise TVA (37 500 € / 85 000 €) et votre plafond micro-entreprise proratisé selon votre date de création en 2026.">
+  <link rel="canonical" href="https://wanrei.github.io/micro-outils-fr/calculateur-seuil-tva-2026.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Calculateur Seuils TVA &amp; Plafond Micro-Entrepreneur 2026 (Prorata Temporis)">
+  <meta property="og:description" content="Vérifiez en temps réel votre marge avant franchise TVA (37 500 € / 85 000 €) et votre plafond micro-entreprise proratisé selon votre date de création en 2026.">
+  <meta property="og:url" content="https://wanrei.github.io/micro-outils-fr/calculateur-seuil-tva-2026.html">
+  <link rel="stylesheet" href="./assets/style.css">
+  
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="./index.html">Micro-Outils<span>.fr</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="./index.html">Factures PDF</a>
+      <a href="./simulateur-urssaf-2026.html">URSSAF 2026</a>
+      <a href="./calculateur-tjm-freelance.html">Calculateur TJM</a>
+      <a href="./calculateur-seuil-tva-2026.html" class="active">Seuils TVA</a>
+      <a href="./guides/facturation-electronique-2026-2027.html">Guides 2026</a>
+      <a class="nav-cta" href="./pack-pilotage-2026.html">Pack Pilotage · 15 €</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <h1>Calculateur Seuils TVA &amp; Prorata Micro-Entrepreneur 2026</h1>
+    <p>Anticipez le dépassement de la franchise en base de TVA (art. 293 B du CGI) et calculez votre plafond micro-entreprise proratisé la première année d'activité.</p>
+  </section>
+
+  <section class="workspace">
+    <div class="card">
+      <h2>Votre situation 2026</h2>
+      <label class="field">Catégorie d'activité
+        <select id="tvaActivity">
+          <option value="services" selected>Prestations de services BIC / BNC (TVA 37 500 € · majoré 41 250 € · plafond 83 600 €)</option>
+          <option value="ventes">Ventes / négoce / hébergement (TVA 85 000 € · majoré 93 500 € · plafond 203 100 €)</option>
+        </select>
+      </label>
+      <div class="grid-2" style="margin-top:12px;">
+        <label class="field">CA encaissé depuis le 1er janvier (€) <input type="number" id="tvaCaInput" value="28000" min="0" step="250"></label>
+        <label class="field">Date de début d'activité en 2026 <input type="date" id="startDateInput" value="2026-01-01"></label>
+      </div>
+      <div class="actions-bar">
+        <a class="btn btn-primary" href="index.html">Créer une facture conforme →</a>
+        <a class="btn btn-secondary" href="guides/depassement-seuil-tva-micro-entreprise.html">Guide dépassement TVA</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Diagnostic seuils 2026</h2>
+      <div class="kpi-grid">
+        <div class="kpi highlight"><span>Statut TVA</span><strong id="tvaStatusOut">FRANCHISE TVA OK</strong></div>
+        <div class="kpi"><span>Seuil TVA de base</span><strong id="tvaBaseOut">37 500 €</strong></div>
+        <div class="kpi"><span>Marge avant TVA</span><strong id="tvaMarginOut">0 €</strong></div>
+        <div class="kpi"><span>Plafond micro proratisé</span><strong id="prorataCapOut">83 600 €</strong></div>
+      </div>
+      <p id="tvaCopyBox" style="font-size:0.9rem; background:#f8fafc; border:1px solid var(--border); padding:10px; border-radius:8px; margin:8px 0 0;"></p>
+    </div>
+  </section>
+
+  <aside class="upsell-inline no-print" aria-label="Pack Pilotage 2026">
+    <div>
+      <span class="badge badge-accent">Excel &amp; Google Sheets · Paiement unique 15 €</span>
+      <h3>Recevez une alerte automatique dès 80 % de votre seuil TVA</h3>
+      <p>L'onglet 05_Seuils_TVA_CA du Pack Pilotage 2026 surveille vos encaissements à chaque facture ajoutée.</p>
+    </div>
+    <div class="upsell-actions">
+      <a class="btn btn-primary js-buy-pack" href="./pack-pilotage-2026.html">Voir le Pack Pilotage (15 €) →</a>
+      <small>Livre des recettes · URSSAF 2026 · Alertes seuils</small>
+    </div>
+  </aside>
+
+  <section class="partners-section">
+    <h2>Passer à la TVA sereinement avec un outil compatible</h2>
+    <div id="partners-box"></div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>Micro-Outils.fr</strong> — Outils gratuits 100 % navigateur pour micro-entrepreneurs français (aucune donnée envoyée sur serveur).
+    <a href="./mentions-legales.html">Mentions légales &amp; Confidentialité</a></p>
+  </div>
+</footer>
+<script src="./assets/affiliates.js"></script>
+<script>if (document.getElementById("partners-box")) renderPartnerCards("partners-box", "./");
+if (window.wirePackLinks) wirePackLinks();</script>
+<script>
+(function () {
+  const CFG = {
+    services: { tvaBase: 37500, tvaMaj: 41250, cap: 83600 },
+    ventes:   { tvaBase: 85000, tvaMaj: 93500, cap: 203100 }
+  };
+  const fmt = (n) => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Math.round(n)) + " €";
+  function calc() {
+    const kind = document.getElementById("tvaActivity").value;
+    const c = CFG[kind];
+    const ca = Math.max(0, parseFloat(document.getElementById("tvaCaInput").value) || 0);
+    const startStr = document.getElementById("startDateInput").value || "2026-01-01";
+    const start = new Date(startStr + "T00:00:00");
+    const year = isNaN(start.getTime()) ? 2026 : start.getFullYear();
+    const endOfYear = new Date(year, 11, 31);
+    let daysActive = 365;
+    if (!isNaN(start.getTime())) {
+      daysActive = Math.min(365, Math.max(1, Math.round((endOfYear - start) / 86400000) + 1));
+    }
+    const ratio = daysActive / 365;
+    const prorataCap = c.cap * ratio;
+    const tvaBase = c.tvaBase;
+    const margin = Math.max(0, tvaBase - ca);
+
+    let status = "FRANCHISE TVA OK";
+    let copyMsg = "Mention obligatoire sur vos factures : « TVA non applicable, art. 293 B du CGI ».";
+    if (ca > c.tvaMaj) {
+      status = "TVA APPLICABLE (SEUIL MAJORÉ DÉPASSÉ)";
+      copyMsg = "Seuil majoré (" + fmt(c.tvaMaj) + ") dépassé : vous devez facturer la TVA (20 % taux normal) dès le jour du dépassement et demander votre n° de TVA intracommunautaire.";
+    } else if (ca > tvaBase) {
+      status = "SEUIL DE BASE DÉPASSÉ : TVA AU 1ER JANVIER SUIVANT";
+      copyMsg = "Seuil de base (" + fmt(tvaBase) + ") dépassé sans atteindre le seuil majoré (" + fmt(c.tvaMaj) + ") : la franchise est maintenue cette année (gardez la mention art. 293 B), vous facturerez la TVA à partir du 1er janvier suivant. Au-delà du seuil majoré, la TVA s'applique dès le jour du dépassement.";
+    } else if (ca >= tvaBase * 0.8) {
+      status = "ATTENTION (> 80 % DU SEUIL)";
+    }
+
+    document.getElementById("tvaStatusOut").textContent = status;
+    document.getElementById("tvaBaseOut").textContent = fmt(tvaBase);
+    document.getElementById("tvaMarginOut").textContent = fmt(margin);
+    document.getElementById("prorataCapOut").textContent = fmt(prorataCap) + " (" + daysActive + " j)";
+    document.getElementById("tvaCopyBox").textContent = copyMsg;
+  }
+  document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", calc));
+  calc();
+})();
+</script>
+</body>
+</html>

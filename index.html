@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Générateur de Facture &amp; Devis Auto-Entrepreneur Gratuit (PDF 2026)</title>
+  <meta name="description" content="Créez et téléchargez gratuitement vos factures et devis conformes micro-entrepreneur 2026 en PDF (EI, SIRET, art. 293 B CGI, SIREN B2B), 100 % dans votre navigateur.">
+  <link rel="canonical" href="https://wanrei.github.io/micro-outils-fr/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Générateur de Facture &amp; Devis Auto-Entrepreneur Gratuit (PDF 2026)">
+  <meta property="og:description" content="Créez et téléchargez gratuitement vos factures et devis conformes micro-entrepreneur 2026 en PDF (EI, SIRET, art. 293 B CGI, SIREN B2B), 100 % dans votre navigateur.">
+  <meta property="og:url" content="https://wanrei.github.io/micro-outils-fr/index.html">
+  <link rel="stylesheet" href="./assets/style.css">
+  
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="./index.html">Micro-Outils<span>.fr</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="./index.html" class="active">Factures PDF</a>
+      <a href="./simulateur-urssaf-2026.html">URSSAF 2026</a>
+      <a href="./calculateur-tjm-freelance.html">Calculateur TJM</a>
+      <a href="./calculateur-seuil-tva-2026.html">Seuils TVA</a>
+      <a href="./guides/facturation-electronique-2026-2027.html">Guides 2026</a>
+      <a class="nav-cta" href="./pack-pilotage-2026.html">Pack Pilotage · 15 €</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <h1>Votre facture auto-entrepreneur conforme, en PDF, en 2 minutes — gratuitement</h1>
+    <p>Toutes les mentions obligatoires 2026 sont déjà en place (EI, SIRET, TVA art. 293 B, SIREN client, pénalités et indemnité de 40 €). Vous remplissez, vous vérifiez l'aperçu, vous téléchargez. Sans inscription, et vos données ne quittent jamais votre navigateur.</p>
+    <div class="actions-bar">
+      <a class="btn btn-primary btn-lg" href="#editeur">Créer ma facture maintenant ↓</a>
+      <a class="btn btn-secondary btn-lg" href="simulateur-urssaf-2026.html">Calculer mon revenu net 2026</a>
+    </div>
+    <div class="trust-pills">
+      <span class="pill">100 % gratuit, sans compte</span>
+      <span class="pill">Mentions légales 2026 incluses</span>
+      <span class="pill">Facture ou devis</span>
+      <span class="pill">Aucune donnée envoyée</span>
+    </div>
+  </section>
+
+  <section class="tool-cards" aria-label="Accès rapide aux outils">
+    <a class="tool-card" href="#editeur"><strong>Factures &amp; devis PDF</strong><span>Gratuit · prêt en 2 min</span></a>
+    <a class="tool-card" href="simulateur-urssaf-2026.html"><strong>Simulateur URSSAF 2026</strong><span>Gratuit · net, CFP, VL, ACRE</span></a>
+    <a class="tool-card" href="calculateur-tjm-freelance.html"><strong>Calculateur TJM freelance</strong><span>Gratuit · tarif jour &amp; heure</span></a>
+    <a class="tool-card" href="calculateur-seuil-tva-2026.html"><strong>Seuils TVA &amp; Prorata 2026</strong><span>Gratuit · franchise &amp; plafonds</span></a>
+    <a class="tool-card" href="#modeles-metiers"><strong>40 modèles par métier</strong><span>Gratuit · lignes pré-remplies</span></a>
+    <a class="tool-card tool-card-pack js-buy-pack" href="pack-pilotage-2026.html"><strong>Pack Pilotage 2026</strong><span>15 € · livre des recettes + URSSAF + alertes TVA</span></a>
+  </section>
+
+  <section class="workspace" id="editeur">
+    <div class="card editor-col no-print">
+      <h2>Paramètres du document</h2>
+      <div class="toggle-row">
+        <label><input type="radio" name="docType" value="FACTURE" checked> Facture</label>
+        <label><input type="radio" name="docType" value="DEVIS"> Devis</label>
+        <label><input type="checkbox" id="showEI" checked> Mention « EI » obligatoire</label>
+        <label><input type="checkbox" id="tvaExempt" checked> Franchise TVA (art. 293 B)</label>
+      </div>
+
+      <fieldset>
+        <legend>1. Numérotation &amp; Dates</legend>
+        <div class="grid-2">
+          <label class="field">Numéro <input type="text" id="docNum" value="2026-001"></label>
+          <label class="field">Date d'émission <input type="date" id="docDate"></label>
+          <label class="field">Date prestation / validité <input type="text" id="execDate" value="Mois en cours"></label>
+          <label class="field">Échéance paiement <input type="text" id="dueDate" value="À 30 jours"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Votre Micro-Entreprise (Émetteur)</legend>
+        <div class="grid-2">
+          <label class="field">Nom &amp; Prénom <input type="text" id="sellerName" value="Alex Martin"></label>
+          <label class="field">SIRET (14 chiffres) <input type="text" id="sellerSiret" value="123 456 789 00012"></label>
+          <label class="field">Adresse <input type="text" id="sellerAddr" value="12 rue de la République, 75011 Paris"></label>
+          <label class="field">Email / Téléphone <input type="text" id="sellerContact" value="contact@exemple.fr · 06 00 00 00 00"></label>
+          <label class="field">Code APE / NAF <input type="text" id="sellerApe" value="6201Z"></label>
+          <label class="field">IBAN (virement) <input type="text" id="sellerIban" value="FR76 3000 6000 0112 3456 7890 189"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Client (B2B / Particulier)</legend>
+        <div class="grid-2">
+          <label class="field">Nom / Raison sociale <input type="text" id="clientName" value="Société Client SAS"></label>
+          <label class="field">SIREN client (B2B 2026-2027) <input type="text" id="clientSiren" value="987 654 321"></label>
+        </div>
+        <label class="field" style="margin-top:8px;">Adresse complète du client <input type="text" id="clientAddr" value="45 avenue Jean Jaurès, 69007 Lyon"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Prestations / Lignes</legend>
+        <div id="linesContainer"></div>
+        <button type="button" class="btn btn-secondary" id="addLineBtn">+ Ajouter une ligne</button>
+        <div id="tvaRateWrap" style="margin-top:10px; display:none;">
+          <label class="field">Taux de TVA (%)
+            <select id="tvaRate">
+              <option value="20">20 % (taux normal)</option>
+              <option value="10">10 % (intermédiaire)</option>
+              <option value="5.5">5,5 % (réduit)</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Conditions &amp; Mentions de retard</legend>
+        <label class="field">Pénalités &amp; règlement <textarea id="notes" rows="2">Paiement par virement bancaire. En cas de retard (B2B) : pénalités au taux légal (3x intérêt légal) et indemnité forfaitaire de recouvrement de 40 € (art. L441-10 C. com.).</textarea></label>
+      </fieldset>
+
+      <div class="actions-bar">
+        <button type="button" class="btn btn-primary" id="printBtn">Télécharger / Imprimer PDF</button>
+        <button type="button" class="btn btn-secondary" id="nextNumBtn">Facture suivante (+1)</button>
+        <button type="button" class="btn btn-secondary" id="exportJsonBtn">Exporter JSON</button>
+        <label class="btn btn-secondary" style="margin:0;">Importer JSON <input type="file" id="importJsonInput" accept="application/json" hidden></label>
+      </div>
+    </div>
+
+    <div class="preview-col">
+      <div class="invoice-sheet" id="invoicePreview">
+        <div class="inv-head">
+          <div>
+            <div class="inv-type" id="pType">FACTURE</div>
+            <div>N° <strong id="pNum">2026-001</strong></div>
+          </div>
+          <div style="text-align:right; font-size:0.84rem;">
+            <div>Émise le : <strong id="pDate"></strong></div>
+            <div>Prestation / Validité : <span id="pExec"></span></div>
+            <div>Échéance : <span id="pDue"></span></div>
+          </div>
+        </div>
+
+        <div class="inv-parties">
+          <div class="inv-box">
+            <h4>Émetteur</h4>
+            <div><strong id="pSellerName"></strong></div>
+            <div>SIRET : <span id="pSellerSiret"></span> · APE : <span id="pSellerApe"></span></div>
+            <div id="pSellerAddr"></div>
+            <div id="pSellerContact"></div>
+            <div style="margin-top:4px;">IBAN : <span id="pSellerIban"></span></div>
+          </div>
+          <div class="inv-box">
+            <h4>Client</h4>
+            <div><strong id="pClientName"></strong></div>
+            <div id="pClientSirenWrap">SIREN : <span id="pClientSiren"></span></div>
+            <div id="pClientAddr"></div>
+          </div>
+        </div>
+
+        <table class="inv-table">
+          <thead>
+            <tr><th>Description</th><th class="num">Qté</th><th class="num">PU HT</th><th class="num">Total HT</th></tr>
+          </thead>
+          <tbody id="pLines"></tbody>
+        </table>
+
+        <div class="inv-totals">
+          <div><span>Total HT</span><strong id="pTotalHt">0,00 €</strong></div>
+          <div id="pTvaRow"><span>TVA</span><span id="pTotalTva">0,00 €</span></div>
+          <div class="grand"><span>Net à payer</span><span id="pTotalTtc">0,00 €</span></div>
+        </div>
+
+        <div id="pQuoteSign" class="inv-sign" style="display:none;">
+          <strong>Bon pour accord (Devis)</strong> — Date et signature du client :
+        </div>
+
+        <div class="inv-legal">
+          <div id="pTvaMention"><strong>TVA non applicable, art. 293 B du CGI.</strong></div>
+          <div id="pNotes" style="margin-top:4px;"></div>
+        </div>
+      </div>
+
+      <div class="card no-print" style="margin-top:14px;">
+        <strong>Combien vous restera-t-il ?</strong>
+        <a id="simQuickLink" href="simulateur-urssaf-2026.html">Calculer le net après URSSAF sur cette facture →</a>
+      </div>
+      <div id="afterPrint" class="no-print" hidden>
+        <aside class="upsell-inline no-print" aria-label="Pack Pilotage 2026">
+    <div>
+      <span class="badge badge-accent">Excel &amp; Google Sheets · Paiement unique 15 €</span>
+      <h3>Facture envoyée ? Reportez-la dans votre livre des recettes en 10 secondes</h3>
+      <p>Le livre des recettes est obligatoire. Avec le Pack Pilotage, chaque encaissement saisi met à jour vos cotisations URSSAF 2026, votre net et vos alertes de seuils TVA/CA.</p>
+    </div>
+    <div class="upsell-actions">
+      <a class="btn btn-primary js-buy-pack" href="./pack-pilotage-2026.html">Voir le Pack Pilotage (15 €) →</a>
+      <small>Livre des recettes · URSSAF 2026 · Alertes seuils</small>
+    </div>
+  </aside>
+      </div>
+    </div>
+  </section>
+
+  <aside class="upsell-inline no-print" aria-label="Pack Pilotage 2026">
+    <div>
+      <span class="badge badge-accent">Excel &amp; Google Sheets · Paiement unique 15 €</span>
+      <h3>Vous facturez déjà. Pilotez maintenant votre année 2026 sans mauvaise surprise URSSAF</h3>
+      <p>Une ligne par encaissement : le classeur calcule seul vos cotisations URSSAF 2026, votre revenu net et vous alerte avant les seuils TVA/CA.</p>
+    </div>
+    <div class="upsell-actions">
+      <a class="btn btn-primary js-buy-pack" href="./pack-pilotage-2026.html">Voir le Pack Pilotage (15 €) →</a>
+      <small>Livre des recettes · URSSAF 2026 · Alertes seuils</small>
+    </div>
+  </aside>
+
+  <section class="partners-section">
+    <h2>Facturation électronique 2026-2027 : outils conformes recommandés</h2>
+    <p style="color:var(--muted); margin-top:0;">À partir de septembre 2026 (réception) et septembre 2027 (émission B2B), reliez votre activité à une plateforme agréée ou un compte pro compatible :</p>
+    <div id="partners-box"></div>
+  </section>
+
+  <section class="seo-section" id="modeles-metiers">
+    <h2>Modèles pré-remplis par métier</h2>
+    <div class="seo-grid"><a class="seo-link" href="metiers/developpeur-freelance.html">Facture Développeur freelance</a>
+<a class="seo-link" href="metiers/graphiste-freelance.html">Facture Graphiste freelance</a>
+<a class="seo-link" href="metiers/consultant-marketing.html">Facture Consultant marketing</a>
+<a class="seo-link" href="metiers/redacteur-web.html">Facture Rédacteur web</a>
+<a class="seo-link" href="metiers/community-manager.html">Facture Community manager</a>
+<a class="seo-link" href="metiers/photographe-independant.html">Facture Photographe indépendant</a>
+<a class="seo-link" href="metiers/monteur-video.html">Facture Monteur vidéo</a>
+<a class="seo-link" href="metiers/formateur-independant.html">Facture Formateur indépendant</a>
+<a class="seo-link" href="metiers/coach-sportif.html">Facture Coach sportif</a>
+<a class="seo-link" href="metiers/architecte-interieur.html">Facture Architecte d&#x27;intérieur</a>
+<a class="seo-link" href="metiers/traducteur-freelance.html">Facture Traducteur freelance</a>
+<a class="seo-link" href="metiers/professeur-particulier.html">Facture Professeur particulier</a>
+<a class="seo-link" href="metiers/depanneur-informatique.html">Facture Dépanneur informatique</a>
+<a class="seo-link" href="metiers/electricien-auto-entrepreneur.html">Facture Électricien auto-entrepreneur</a>
+<a class="seo-link" href="metiers/plombier-auto-entrepreneur.html">Facture Plombier auto-entrepreneur</a>
+<a class="seo-link" href="metiers/jardinier-paysagiste.html">Facture Jardinier paysagiste</a>
+<a class="seo-link" href="metiers/coiffeur-domicile.html">Facture Coiffeur à domicile</a>
+<a class="seo-link" href="metiers/estheticienne-domicile.html">Facture Esthéticienne à domicile</a>
+<a class="seo-link" href="metiers/vtc-auto-entrepreneur.html">Facture Chauffeur VTC auto-entrepreneur</a>
+<a class="seo-link" href="metiers/traiteur-auto-entrepreneur.html">Facture Traiteur auto-entrepreneur</a>
+<a class="seo-link" href="metiers/consultant-it.html">Facture Consultant IT</a>
+<a class="seo-link" href="metiers/developpeur-no-code.html">Facture Développeur No-Code</a>
+<a class="seo-link" href="metiers/webdesigner.html">Facture Webdesigner freelance</a>
+<a class="seo-link" href="metiers/consultant-seo.html">Facture Consultant SEO</a>
+<a class="seo-link" href="metiers/media-buyer.html">Facture Media buyer freelance</a>
+<a class="seo-link" href="metiers/chef-de-projet-digital.html">Facture Chef de projet digital</a>
+<a class="seo-link" href="metiers/assistant-virtuel.html">Facture Assistant virtuel</a>
+<a class="seo-link" href="metiers/secretaire-independante.html">Facture Secrétaire indépendante</a>
+<a class="seo-link" href="metiers/sophrologue.html">Facture Sophrologue</a>
+<a class="seo-link" href="metiers/naturopathe.html">Facture Naturopathe</a>
+<a class="seo-link" href="metiers/osteopathe-liberal.html">Facture Ostéopathe libéral</a>
+<a class="seo-link" href="metiers/coach-professionnel.html">Facture Coach professionnel</a>
+<a class="seo-link" href="metiers/agent-commercial-immobilier.html">Facture Agent commercial immobilier</a>
+<a class="seo-link" href="metiers/wedding-planner.html">Facture Wedding planner</a>
+<a class="seo-link" href="metiers/dj-evenementiel.html">Facture DJ événementiel</a>
+<a class="seo-link" href="metiers/peintre-batiment.html">Facture Peintre en bâtiment</a>
+<a class="seo-link" href="metiers/menuisier-auto-entrepreneur.html">Facture Menuisier auto-entrepreneur</a>
+<a class="seo-link" href="metiers/serrurier-auto-entrepreneur.html">Facture Serrurier auto-entrepreneur</a>
+<a class="seo-link" href="metiers/demenageur-auto-entrepreneur.html">Facture Déménageur auto-entrepreneur</a>
+<a class="seo-link" href="metiers/livreur-independant.html">Facture Livreur indépendant</a></div>
+    <h2 style="margin-top:26px;">Guides pratiques Micro-Entrepreneur 2026</h2>
+    <div class="seo-grid"><a class="seo-link" href="guides/facturation-electronique-2026-2027.html">Facturation électronique 2026-2027 pour micro-entrepreneur : calendrier et obligations</a>
+<a class="seo-link" href="guides/mentions-obligatoires-facture-auto-entrepreneur.html">Les mentions obligatoires sur une facture en auto-entreprise pour 2026</a>
+<a class="seo-link" href="guides/taux-urssaf-micro-entrepreneur-2026.html">Taux URSSAF micro-entrepreneur 2026 : BIC, BNC, CFP et versement libératoire</a>
+<a class="seo-link" href="guides/franchise-tva-art-293b-cgi.html">La franchise en base de TVA (art. 293 B du CGI) en 2026</a>
+<a class="seo-link" href="guides/compte-pro-micro-entrepreneur.html">Compte pro micro-entrepreneur : obligation légale et comparatif 2026</a>
+<a class="seo-link" href="guides/calculer-tjm-freelance-micro-entreprise.html">Comment calculer son TJM et son taux horaire en micro-entreprise en 2026</a>
+<a class="seo-link" href="guides/acre-2026-micro-entrepreneur-reduction-25.html">ACRE 2026 en micro-entreprise : la réforme des -25 % depuis le 1er juillet 2026</a>
+<a class="seo-link" href="guides/depassement-seuil-tva-micro-entreprise.html">Dépassement du seuil de TVA en micro-entreprise : tout savoir en 2026</a>
+<a class="seo-link" href="guides/livre-des-recettes-obligatoire-urssaf.html">Livre des recettes auto-entrepreneur : Mentions obligatoires et contrôle URSSAF</a>
+<a class="seo-link" href="guides/devis-auto-entrepreneur-mentions-obligatoires.html">Devis auto-entrepreneur 2026 : mentions obligatoires, validité et acompte</a></div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>Micro-Outils.fr</strong> — Outils gratuits 100 % navigateur pour micro-entrepreneurs français (aucune donnée envoyée sur serveur).
+    <a href="./mentions-legales.html">Mentions légales &amp; Confidentialité</a></p>
+  </div>
+</footer>
+<script src="./assets/affiliates.js"></script>
+<script>if (document.getElementById("partners-box")) renderPartnerCards("partners-box", "./");
+if (window.wirePackLinks) wirePackLinks();</script>
+<script src="assets/metiers-data.js"></script>
+<script>
+(function () {
+  const STORAGE_KEY = "micro_outils_facture_v1";
+  const fmt = (n) => new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n) || 0) + " €";
+  const todayISO = () => new Date().toISOString().slice(0, 10);
+
+  let lines = [
+    { desc: "Prestation de service / développement web", qty: 1, pu: 650 }
+  ];
+
+  const els = {
+    docNum: document.getElementById("docNum"),
+    docDate: document.getElementById("docDate"),
+    execDate: document.getElementById("execDate"),
+    dueDate: document.getElementById("dueDate"),
+    showEI: document.getElementById("showEI"),
+    tvaExempt: document.getElementById("tvaExempt"),
+    tvaRate: document.getElementById("tvaRate"),
+    tvaRateWrap: document.getElementById("tvaRateWrap"),
+    sellerName: document.getElementById("sellerName"),
+    sellerSiret: document.getElementById("sellerSiret"),
+    sellerAddr: document.getElementById("sellerAddr"),
+    sellerContact: document.getElementById("sellerContact"),
+    sellerApe: document.getElementById("sellerApe"),
+    sellerIban: document.getElementById("sellerIban"),
+    clientName: document.getElementById("clientName"),
+    clientSiren: document.getElementById("clientSiren"),
+    clientAddr: document.getElementById("clientAddr"),
+    notes: document.getElementById("notes"),
+    linesContainer: document.getElementById("linesContainer")
+  };
+
+  els.docDate.value = todayISO();
+
+  function loadSaved() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved) {
+        Object.keys(els).forEach((k) => {
+          if (saved[k] !== undefined && els[k].type !== "file") {
+            if (els[k].type === "checkbox") els[k].checked = Boolean(saved[k]);
+            else els[k].value = saved[k];
+          }
+        });
+        if (Array.isArray(saved.lines) && saved.lines.length) lines = saved.lines;
+      }
+    } catch (_) {}
+  }
+
+  function saveState() {
+    try {
+      const data = { lines };
+      Object.keys(els).forEach((k) => {
+        if (els[k].tagName === "INPUT" || els[k].tagName === "SELECT" || els[k].tagName === "TEXTAREA") {
+          data[k] = els[k].type === "checkbox" ? els[k].checked : els[k].value;
+        }
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (_) {}
+  }
+
+  function applyQueryParams() {
+    const params = new URLSearchParams(window.location.search);
+    const metierSlug = params.get("metier");
+    const montant = parseFloat(params.get("montant"));
+    if (metierSlug && window.METIERS_DATA && window.METIERS_DATA[metierSlug]) {
+      const m = window.METIERS_DATA[metierSlug];
+      if (Array.isArray(m.exemple_lignes) && m.exemple_lignes.length) {
+        lines = m.exemple_lignes.map((x) => ({ desc: String(x.desc || ""), qty: Number(x.qty) || 1, pu: Number(x.pu) || 0 }));
+      }
+    } else if (!isNaN(montant) && montant > 0) {
+      lines = [{ desc: "Prestation micro-entrepreneur", qty: 1, pu: montant }];
+    }
+  }
+
+  function renderLinesEditor() {
+    els.linesContainer.innerHTML = lines.map((ln, idx) => `
+      <div class="line-item">
+        <input type="text" data-idx="${idx}" data-field="desc" value="${ln.desc.replace(/"/g, "&quot;")}" placeholder="Désignation">
+        <input type="number" step="0.5" min="0" data-idx="${idx}" data-field="qty" value="${ln.qty}">
+        <input type="number" step="0.01" min="0" data-idx="${idx}" data-field="pu" value="${ln.pu}">
+        <button type="button" class="btn btn-danger" data-del="${idx}" title="Supprimer">✕</button>
+      </div>
+    `).join("");
+  }
+
+  function renderPreview() {
+    const docType = document.querySelector('input[name="docType"]:checked').value;
+    const exempt = els.tvaExempt.checked;
+    els.tvaRateWrap.style.display = exempt ? "none" : "block";
+
+    document.getElementById("pType").textContent = docType;
+    document.getElementById("pNum").textContent = els.docNum.value;
+    document.getElementById("pDate").textContent = els.docDate.value;
+    document.getElementById("pExec").textContent = els.execDate.value;
+    document.getElementById("pDue").textContent = els.dueDate.value;
+
+    const rawName = els.sellerName.value.trim();
+    document.getElementById("pSellerName").textContent = els.showEI.checked && !/^EI\b/i.test(rawName) ? "EI " + rawName : rawName;
+    document.getElementById("pSellerSiret").textContent = els.sellerSiret.value;
+    document.getElementById("pSellerApe").textContent = els.sellerApe.value;
+    document.getElementById("pSellerAddr").textContent = els.sellerAddr.value;
+    document.getElementById("pSellerContact").textContent = els.sellerContact.value;
+    document.getElementById("pSellerIban").textContent = els.sellerIban.value;
+
+    document.getElementById("pClientName").textContent = els.clientName.value;
+    const siren = els.clientSiren.value.trim();
+    document.getElementById("pClientSirenWrap").style.display = siren ? "block" : "none";
+    document.getElementById("pClientSiren").textContent = siren;
+    document.getElementById("pClientAddr").textContent = els.clientAddr.value;
+
+    let ht = 0;
+    const rowsHtml = lines.map((ln) => {
+      const sub = (Number(ln.qty) || 0) * (Number(ln.pu) || 0);
+      ht += sub;
+      return `<tr><td>${ln.desc.replace(/</g, "&lt;")}</td><td class="num">${ln.qty}</td><td class="num">${fmt(ln.pu)}</td><td class="num">${fmt(sub)}</td></tr>`;
+    }).join("");
+    document.getElementById("pLines").innerHTML = rowsHtml;
+
+    const rate = exempt ? 0 : (parseFloat(els.tvaRate.value) || 0) / 100;
+    const tva = ht * rate;
+    const ttc = ht + tva;
+    document.getElementById("pTotalHt").textContent = fmt(ht);
+    document.getElementById("pTvaRow").style.display = exempt ? "none" : "flex";
+    document.getElementById("pTotalTva").textContent = fmt(tva);
+    document.getElementById("pTotalTtc").textContent = fmt(ttc);
+
+    document.getElementById("pQuoteSign").style.display = docType === "DEVIS" ? "block" : "none";
+    document.getElementById("pTvaMention").innerHTML = exempt
+      ? "<strong>TVA non applicable, art. 293 B du CGI.</strong>"
+      : `TVA applicable (${els.tvaRate.value} %) incluse au total.`;
+    document.getElementById("pNotes").textContent = els.notes.value;
+    document.getElementById("simQuickLink").href = "simulateur-urssaf-2026.html?ca=" + Math.round(ht);
+    saveState();
+  }
+
+  document.addEventListener("input", (e) => {
+    const t = e.target;
+    if (t.dataset && t.dataset.idx !== undefined) {
+      const idx = Number(t.dataset.idx);
+      const field = t.dataset.field;
+      lines[idx][field] = field === "desc" ? t.value : parseFloat(t.value) || 0;
+      renderPreview();
+    } else if (t.closest(".editor-col")) {
+      renderPreview();
+    }
+  });
+
+  els.linesContainer.addEventListener("click", (e) => {
+    const del = e.target.dataset ? e.target.dataset.del : undefined;
+    if (del !== undefined && lines.length > 1) {
+      lines.splice(Number(del), 1);
+      renderLinesEditor();
+      renderPreview();
+    }
+  });
+
+  document.getElementById("addLineBtn").addEventListener("click", () => {
+    lines.push({ desc: "Nouvelle prestation", qty: 1, pu: 100 });
+    renderLinesEditor();
+    renderPreview();
+  });
+
+  document.getElementById("nextNumBtn").addEventListener("click", () => {
+    const m = els.docNum.value.match(/^(.*?)(\d+)$/);
+    if (m) {
+      const next = String(Number(m[2]) + 1).padStart(m[2].length, "0");
+      els.docNum.value = m[1] + next;
+    } else {
+      els.docNum.value = els.docNum.value + "-2";
+    }
+    renderPreview();
+  });
+
+  document.getElementById("printBtn").addEventListener("click", () => {
+    window.print();
+    const ap = document.getElementById("afterPrint");
+    if (ap) { ap.hidden = false; ap.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+  });
+
+  document.getElementById("exportJsonBtn").addEventListener("click", () => {
+    saveState();
+    const blob = new Blob([localStorage.getItem(STORAGE_KEY) || "{}"], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "facture-" + (els.docNum.value || "export") + ".json";
+    a.click();
+  });
+
+  document.getElementById("importJsonInput").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, String(reader.result));
+        loadSaved();
+        renderLinesEditor();
+        renderPreview();
+      } catch (_) {}
+    };
+    reader.readAsText(file);
+  });
+
+  loadSaved();
+  applyQueryParams();
+  renderLinesEditor();
+  renderPreview();
+})();
+</script>
+</body>
+</html>

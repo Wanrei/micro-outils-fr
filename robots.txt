@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wanrei.github.io/micro-outils-fr/sitemap.xml

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculateur TJM &amp; Taux Horaire Freelance Micro-Entrepreneur 2026</title>
+  <meta name="description" content="Calculez gratuitement votre Tarif Journalier Moyen (TJM) et taux horaire HT en 2026 selon votre objectif de revenu net mensuel, vos jours facturés et les taux URSSAF 2026.">
+  <link rel="canonical" href="https://wanrei.github.io/micro-outils-fr/calculateur-tjm-freelance.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Calculateur TJM &amp; Taux Horaire Freelance Micro-Entrepreneur 2026">
+  <meta property="og:description" content="Calculez gratuitement votre Tarif Journalier Moyen (TJM) et taux horaire HT en 2026 selon votre objectif de revenu net mensuel, vos jours facturés et les taux URSSAF 2026.">
+  <meta property="og:url" content="https://wanrei.github.io/micro-outils-fr/calculateur-tjm-freelance.html">
+  <link rel="stylesheet" href="./assets/style.css">
+  
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="./index.html">Micro-Outils<span>.fr</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="./index.html">Factures PDF</a>
+      <a href="./simulateur-urssaf-2026.html">URSSAF 2026</a>
+      <a href="./calculateur-tjm-freelance.html" class="active">Calculateur TJM</a>
+      <a href="./calculateur-seuil-tva-2026.html">Seuils TVA</a>
+      <a href="./guides/facturation-electronique-2026-2027.html">Guides 2026</a>
+      <a class="nav-cta" href="./pack-pilotage-2026.html">Pack Pilotage · 15 €</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <h1>Calculateur TJM &amp; Taux Horaire Micro-Entrepreneur 2026</h1>
+    <p>Déterminez le Tarif Journalier Moyen (TJM) exact à facturer pour atteindre votre revenu net mensuel cible après cotisations URSSAF 2026, CFP, ACRE et frais professionnels.</p>
+  </section>
+
+  <section class="workspace">
+    <div class="card">
+      <h2>Votre objectif &amp; paramètres 2026</h2>
+      <div class="grid-2">
+        <label class="field">Revenu net mensuel souhaité (€) <input type="number" id="netTarget" value="3000" min="0" step="100"></label>
+        <label class="field">Jours facturés par an <input type="number" id="daysYear" value="160" min="1" max="365" step="5"></label>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <label class="field">Frais pro mensuels (€) <input type="number" id="monthlyCosts" value="200" min="0" step="20"></label>
+        <label class="field">Activité 2026
+          <select id="tjmActivity">
+            <option value="bnc_ssi" selected>BNC SSI (25,60 % + 0,20 % CFP)</option>
+            <option value="bic_service">BIC services (21,20 % + 0,30 % CFP)</option>
+            <option value="cipav">CIPAV libéral (23,20 % + 0,20 % CFP)</option>
+            <option value="bic_vente">BIC vente (12,30 % + 0,10 % CFP)</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <label class="field">ACRE 1re année
+          <select id="tjmAcre">
+            <option value="1" selected>Sans ACRE (taux plein)</option>
+            <option value="0.75">ACRE création dès 01/07/2026 (-25 %)</option>
+            <option value="0.5">ACRE création avant 01/07/2026 (-50 %)</option>
+          </select>
+        </label>
+        <div class="toggle-row" style="margin-top:22px;">
+          <label><input type="checkbox" id="tjmVl"> Option Versement Libératoire IR</label>
+        </div>
+      </div>
+      <div class="actions-bar">
+        <a id="tjmQuoteBtn" class="btn btn-primary" href="index.html?montant=323">Créer un devis à ce TJM →</a>
+        <a class="btn btn-secondary" href="guides/calculer-tjm-freelance-micro-entreprise.html">Guide calcul TJM 2026</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Tarif recommandé HT</h2>
+      <div class="kpi-grid">
+        <div class="kpi highlight"><span>TJM recommandé HT</span><strong id="tjmOut">0 €</strong></div>
+        <div class="kpi"><span>Taux horaire HT (7 h/j)</span><strong id="hourlyOut">0 €</strong></div>
+        <div class="kpi"><span>CA annuel à facturer</span><strong id="tjmAnnualCa">0 €</strong></div>
+        <div class="kpi"><span>Taux de prélèvements</span><strong id="tjmRateOut">0 %</strong></div>
+      </div>
+      <p id="tjmAlert" style="font-size:0.9rem; color:var(--muted); margin:8px 0 0;"></p>
+    </div>
+  </section>
+
+  <aside class="upsell-inline no-print" aria-label="Pack Pilotage 2026">
+    <div>
+      <span class="badge badge-accent">Excel &amp; Google Sheets · Paiement unique 15 €</span>
+      <h3>Pilotez vos encaissements et votre marge réelle mois par mois</h3>
+      <p>Saisissez chaque facture dans le Pack Pilotage 2026 : vos cotisations URSSAF 2026, votre revenu net et vos alertes seuils TVA/CA se mettent à jour seuls.</p>
+    </div>
+    <div class="upsell-actions">
+      <a class="btn btn-primary js-buy-pack" href="./pack-pilotage-2026.html">Voir le Pack Pilotage (15 €) →</a>
+      <small>Livre des recettes · URSSAF 2026 · Alertes seuils</small>
+    </div>
+  </aside>
+
+  <section class="partners-section">
+    <h2>Outils recommandés pour votre activité</h2>
+    <div id="partners-box"></div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>Micro-Outils.fr</strong> — Outils gratuits 100 % navigateur pour micro-entrepreneurs français (aucune donnée envoyée sur serveur).
+    <a href="./mentions-legales.html">Mentions légales &amp; Confidentialité</a></p>
+  </div>
+</footer>
+<script src="./assets/affiliates.js"></script>
+<script>if (document.getElementById("partners-box")) renderPartnerCards("partners-box", "./");
+if (window.wirePackLinks) wirePackLinks();</script>
+<script>
+(function () {
+  const RATES = {
+    bnc_ssi:     { urssaf: 0.256, cfp: 0.002, vl: 0.022, cap: 83600,  tva: 37500 },
+    bic_service: { urssaf: 0.212, cfp: 0.003, vl: 0.017, cap: 83600,  tva: 37500 },
+    cipav:       { urssaf: 0.232, cfp: 0.002, vl: 0.022, cap: 83600,  tva: 37500 },
+    bic_vente:   { urssaf: 0.123, cfp: 0.001, vl: 0.010, cap: 203100, tva: 85000 }
+  };
+  const fmt = (n) => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Math.round(n)) + " €";
+  function calc() {
+    const netTarget = Math.max(0, parseFloat(document.getElementById("netTarget").value) || 0);
+    const daysYear = Math.max(1, parseFloat(document.getElementById("daysYear").value) || 1);
+    const monthlyCosts = Math.max(0, parseFloat(document.getElementById("monthlyCosts").value) || 0);
+    const cat = document.getElementById("tjmActivity").value;
+    const acreMult = parseFloat(document.getElementById("tjmAcre").value) || 1;
+    const vlOn = document.getElementById("tjmVl").checked;
+    const r = RATES[cat];
+    const tauxTotal = r.urssaf * acreMult + r.cfp + (vlOn ? r.vl : 0);
+    const denom = Math.max(0.05, 1 - tauxTotal);
+    const caAnnuel = ((netTarget + monthlyCosts) * 12) / denom;
+    const tjm = caAnnuel / daysYear;
+    const hourly = tjm / 7;
+
+    document.getElementById("tjmOut").textContent = fmt(tjm) + " / j";
+    document.getElementById("hourlyOut").textContent = fmt(hourly) + " / h";
+    document.getElementById("tjmAnnualCa").textContent = fmt(caAnnuel);
+    document.getElementById("tjmRateOut").textContent = (tauxTotal * 100).toFixed(2) + " %";
+    document.getElementById("tjmQuoteBtn").href = "index.html?montant=" + Math.round(tjm);
+
+    const alerts = [];
+    if (caAnnuel > r.cap) alerts.push("⚠️ CA supérieur au plafond micro (" + fmt(r.cap) + ").");
+    else if (caAnnuel > r.tva) alerts.push("ℹ️ CA supérieur au seuil de franchise TVA (" + fmt(r.tva) + ") : prévoyez de facturer la TVA.");
+    else alerts.push("✔ Sous le seuil de franchise TVA (" + fmt(r.tva) + ") et le plafond micro (" + fmt(r.cap) + ").");
+    document.getElementById("tjmAlert").textContent = alerts.join(" ");
+  }
+  document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", calc));
+  calc();
+})();
+</script>
+</body>
+</html>

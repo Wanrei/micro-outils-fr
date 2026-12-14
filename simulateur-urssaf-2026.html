@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulateur Revenu Net Micro-Entrepreneur 2026 (URSSAF, CFP, VL, ACRE)</title>
+  <meta name="description" content="Calculez votre revenu net réel en micro-entreprise en 2026 selon les taux URSSAF officiels (12,3 %, 21,2 %, 25,6 % BNC SSI, 23,2 % CIPAV), CFP, versement libératoire et plafonds TVA.">
+  <link rel="canonical" href="https://wanrei.github.io/micro-outils-fr/simulateur-urssaf-2026.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Simulateur Revenu Net Micro-Entrepreneur 2026 (URSSAF, CFP, VL, ACRE)">
+  <meta property="og:description" content="Calculez votre revenu net réel en micro-entreprise en 2026 selon les taux URSSAF officiels (12,3 %, 21,2 %, 25,6 % BNC SSI, 23,2 % CIPAV), CFP, versement libératoire et plafonds TVA.">
+  <meta property="og:url" content="https://wanrei.github.io/micro-outils-fr/simulateur-urssaf-2026.html">
+  <link rel="stylesheet" href="./assets/style.css">
+  
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="./index.html">Micro-Outils<span>.fr</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="./index.html">Factures PDF</a>
+      <a href="./simulateur-urssaf-2026.html" class="active">URSSAF 2026</a>
+      <a href="./calculateur-tjm-freelance.html">Calculateur TJM</a>
+      <a href="./calculateur-seuil-tva-2026.html">Seuils TVA</a>
+      <a href="./guides/facturation-electronique-2026-2027.html">Guides 2026</a>
+      <a class="nav-cta" href="./pack-pilotage-2026.html">Pack Pilotage · 15 €</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <h1>Simulateur Revenu Net Micro-Entrepreneur 2026</h1>
+    <p>Estimation instantanée basée sur les taux URSSAF 2026 (incluant le taux BNC SSI à 25,60 %), la Contribution Formation Professionnelle (CFP), l'ACRE (règles au 1er juillet 2026) et les seuils de franchise TVA.</p>
+  </section>
+
+  <section class="workspace">
+    <div class="card">
+      <h2>Vos paramètres 2026</h2>
+      <label class="field">Nature d'activité
+        <select id="activity">
+          <option value="bnc_ssi" selected>Prestations de services libérales BNC (SSI — 25,60 % + 0,20 % CFP)</option>
+          <option value="bic_service">Prestations de services commerciales / artisanales BIC (21,20 % + 0,30 % CFP)</option>
+          <option value="bic_vente">Achat / revente de marchandises BIC (12,30 % + 0,10 % CFP)</option>
+          <option value="cipav">Professions libérales réglementées CIPAV (23,20 % + 0,20 % CFP)</option>
+          <option value="meuble">Location de meublés de tourisme classés (6,00 % + 0,10 % CFP)</option>
+        </select>
+      </label>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <label class="field">Chiffre d'affaires encaissé (€) <input type="number" id="caInput" value="4000" min="0" step="50"></label>
+        <label class="field">Période saisie
+          <select id="period">
+            <option value="month" selected>Mensuel</option>
+            <option value="year">Annuel</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field" style="margin-top:12px;">Frais professionnels réels estimés sur la période (€)
+        <input type="number" id="expensesInput" value="0" min="0" step="10">
+      </label>
+
+      <div class="toggle-row" style="margin-top:14px;">
+        <label><input type="checkbox" id="vlToggle"> Option Versement Libératoire IR (1 % / 1,7 % / 2,2 %)</label>
+      </div>
+      <label class="field">ACRE (1re année)
+        <select id="acreSelect">
+          <option value="1" selected>Pas d'ACRE</option>
+          <option value="0.5">ACRE, création avant le 01/07/2026 (-50 % de cotisations)</option>
+          <option value="0.75">ACRE, création depuis le 01/07/2026 (-25 % de cotisations)</option>
+        </select>
+      </label>
+
+      <div class="actions-bar">
+        <a id="toInvoiceBtn" class="btn btn-primary" href="index.html?montant=4000">Facturer ce montant maintenant →</a>
+        <a class="btn btn-secondary" href="guides/taux-urssaf-micro-entrepreneur-2026.html">Voir le détail des taux 2026</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Résultat détaillé (<span id="periodLabel">Mensuel</span>)</h2>
+      <div class="kpi-grid">
+        <div class="kpi highlight"><span>Revenu net estimé</span><strong id="netOut">0 €</strong></div>
+        <div class="kpi"><span>Cotisations URSSAF</span><strong id="urssafOut">0 €</strong></div>
+        <div class="kpi"><span>CFP (formation)</span><strong id="cfpOut">0 €</strong></div>
+        <div class="kpi"><span>Versement Libératoire</span><strong id="vlOut">0 €</strong></div>
+      </div>
+
+      <p style="font-size:0.9rem; color:var(--muted);">
+        Projection annuelle : <strong id="annualCaOut">0 €</strong> de CA → <strong id="annualNetOut">0 €</strong> net/an
+        (taux global de prélèvements : <strong id="effRateOut">0 %</strong> ; abattement fiscal forfaitaire hors VL : <strong id="abatOut">34 %</strong>).
+      </p>
+
+      <div style="margin-top:14px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600;">
+          <span>Plafond Micro-Entreprise (<span id="capLabel">83 600 €</span>)</span>
+          <span id="capPct">0 %</span>
+        </div>
+        <div class="meter"><div id="capBar" style="width:0%"></div></div>
+
+        <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600;">
+          <span>Seuil franchise en base de TVA (<span id="tvaLabel">37 500 €</span>)</span>
+          <span id="tvaPct">0 %</span>
+        </div>
+        <div class="meter"><div id="tvaBar" style="width:0%; background:#0f766e;"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="upsell-inline no-print" aria-label="Pack Pilotage 2026">
+    <div>
+      <span class="badge badge-accent">Excel &amp; Google Sheets · Paiement unique 15 €</span>
+      <h3>Ce calcul, automatiquement, pour toute votre année 2026</h3>
+      <p>Le Pack Pilotage applique le même barème à chaque encaissement de votre livre des recettes et vous prévient à 80 % des seuils TVA et du plafond micro. Fini les estimations au doigt mouillé.</p>
+    </div>
+    <div class="upsell-actions">
+      <a class="btn btn-primary js-buy-pack" href="./pack-pilotage-2026.html">Voir le Pack Pilotage (15 €) →</a>
+      <small>Livre des recettes · URSSAF 2026 · Alertes seuils</small>
+    </div>
+  </aside>
+
+  <section class="partners-section">
+    <h2>Automatiser vos déclarations URSSAF et votre comptabilité</h2>
+    <div id="partners-box"></div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>Micro-Outils.fr</strong> — Outils gratuits 100 % navigateur pour micro-entrepreneurs français (aucune donnée envoyée sur serveur).
+    <a href="./mentions-legales.html">Mentions légales &amp; Confidentialité</a></p>
+  </div>
+</footer>
+<script src="./assets/affiliates.js"></script>
+<script>if (document.getElementById("partners-box")) renderPartnerCards("partners-box", "./");
+if (window.wirePackLinks) wirePackLinks();</script>
+<script>
+(function () {
+  const RATES = {
+    bnc_ssi:     { urssaf: 0.256, cfp: 0.002, vl: 0.022, cap: 83600,  tva: 37500, abat: "34 %" },
+    bic_service: { urssaf: 0.212, cfp: 0.003, vl: 0.017, cap: 83600,  tva: 37500, abat: "50 %" },
+    bic_vente:   { urssaf: 0.123, cfp: 0.001, vl: 0.010, cap: 203100, tva: 85000, abat: "71 %" },
+    cipav:       { urssaf: 0.232, cfp: 0.002, vl: 0.022, cap: 83600,  tva: 37500, abat: "34 %" },
+    meuble:      { urssaf: 0.060, cfp: 0.001, vl: 0.010, cap: 83600,  tva: 37500, abat: "50 %" }
+  };
+  const fmt = (n) => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 }).format(Math.round(n * 100) / 100) + " €";
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("ca")) document.getElementById("caInput").value = Number(params.get("ca")) || 4000;
+  if (params.get("cat") && RATES[params.get("cat")]) document.getElementById("activity").value = params.get("cat");
+
+  function calc() {
+    const cat = document.getElementById("activity").value;
+    const r = RATES[cat];
+    const ca = Math.max(0, parseFloat(document.getElementById("caInput").value) || 0);
+    const expenses = Math.max(0, parseFloat(document.getElementById("expensesInput").value) || 0);
+    const period = document.getElementById("period").value;
+    const vlOn = document.getElementById("vlToggle").checked;
+    const acreFactor = parseFloat(document.getElementById("acreSelect").value) || 1;
+
+    const urssaf = ca * r.urssaf * acreFactor;
+    const cfp = ca * r.cfp;
+    const vl = vlOn ? ca * r.vl : 0;
+    const net = ca - urssaf - cfp - vl - expenses;
+    const annualCa = period === "month" ? ca * 12 : ca;
+    const annualNet = period === "month" ? net * 12 : net;
+    const effRate = ca > 0 ? ((urssaf + cfp + vl) / ca) * 100 : 0;
+
+    document.getElementById("periodLabel").textContent = period === "month" ? "Mensuel" : "Annuel";
+    document.getElementById("netOut").textContent = fmt(net);
+    document.getElementById("urssafOut").textContent = fmt(urssaf);
+    document.getElementById("cfpOut").textContent = fmt(cfp);
+    document.getElementById("vlOut").textContent = fmt(vl);
+    document.getElementById("annualCaOut").textContent = fmt(annualCa);
+    document.getElementById("annualNetOut").textContent = fmt(annualNet);
+    document.getElementById("effRateOut").textContent = effRate.toFixed(2) + " %";
+    document.getElementById("abatOut").textContent = r.abat;
+
+    const capPct = Math.min(100, (annualCa / r.cap) * 100);
+    const tvaPct = Math.min(100, (annualCa / r.tva) * 100);
+    document.getElementById("capLabel").textContent = r.cap.toLocaleString("fr-FR") + " €";
+    document.getElementById("capPct").textContent = ((annualCa / r.cap) * 100).toFixed(1) + " %";
+    document.getElementById("capBar").style.width = capPct + "%";
+    document.getElementById("tvaLabel").textContent = r.tva.toLocaleString("fr-FR") + " €";
+    document.getElementById("tvaPct").textContent = ((annualCa / r.tva) * 100).toFixed(1) + " %";
+    document.getElementById("tvaBar").style.width = tvaPct + "%";
+    document.getElementById("toInvoiceBtn").href = "index.html?montant=" + Math.round(ca);
+  }
+
+  document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", calc));
+  calc();
+})();
+</script>
+</body>
+</html>
